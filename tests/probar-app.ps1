@@ -73,22 +73,31 @@ function Elegir($lista, [int]$indice) {
     Esperar
 }
 
-# Espera a que salga un MessageBox, lo captura y pulsa el boton indicado
+# Espera a que salga un MessageBox, lo captura y pulsa el boton indicado.
+# Los MessageBox son ventanas de clase #32770 que cuelgan del escritorio.
 function Dialogo($ventana, [string]$captura, [string[]]$botones) {
-    $cond = New-Object System.Windows.Automation.PropertyCondition($AE::ControlTypeProperty, [System.Windows.Automation.ControlType]::Window)
+    $cond = New-Object System.Windows.Automation.PropertyCondition($AE::ClassNameProperty, "#32770")
     $dlg = $null
     for ($i = 0; $i -lt 20 -and -not $dlg; $i++) {
-        $dlg = $ventana.FindFirst('Children', $cond)
+        $todos = $AE::RootElement.FindAll('Children', $cond)
+        foreach ($d in $todos) {
+            if ($d.Current.ProcessId -eq $proc.Id) { $dlg = $d }
+        }
         if (-not $dlg) { Start-Sleep -Milliseconds 300 }
     }
     if (-not $dlg) { throw "No salio el mensaje esperado ($captura)" }
     Esperar 500
     Capturar $dlg $captura
-    $btns = $dlg.FindAll('Descendants', (New-Object System.Windows.Automation.PropertyCondition($AE::ControlTypeProperty, [System.Windows.Automation.ControlType]::Button)))
-    foreach ($b in $btns) {
+    $todo = $dlg.FindAll('Descendants', [System.Windows.Automation.Condition]::TrueCondition)
+    $botonesDlg = @()
+    foreach ($x in $todo) {
+        Write-Host ("   {0} | {1} | {2}" -f $x.Current.ControlType.ProgrammaticName, $x.Current.ClassName, $x.Current.Name)
+        if ($x.Current.ControlType -eq [System.Windows.Automation.ControlType]::Button) { $botonesDlg += $x }
+    }
+    foreach ($b in $botonesDlg) {
         if ($botones -contains $b.Current.Name) { Clic $b; return }
     }
-    throw "No encuentro el boton en el mensaje: $(($btns | ForEach-Object { $_.Current.Name }) -join ', ')"
+    throw "No encuentro el boton en el mensaje"
 }
 
 function ConsultaDb([string]$sql) {
