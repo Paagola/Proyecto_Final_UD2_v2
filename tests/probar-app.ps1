@@ -85,7 +85,17 @@ function Dialogo($ventana, [string]$captura, [string[]]$botones) {
         }
         if (-not $dlg) { Start-Sleep -Milliseconds 300 }
     }
-    if (-not $dlg) { throw "No salio el mensaje esperado ($captura)" }
+    if (-not $dlg) {
+        Write-Host "--- ventanas del escritorio de mi proceso ---"
+        foreach ($d in $AE::RootElement.FindAll('Children', [System.Windows.Automation.Condition]::TrueCondition)) {
+            if ($d.Current.ProcessId -eq $proc.Id) { Write-Host ("   {0} | {1} | {2}" -f $d.Current.ControlType.ProgrammaticName, $d.Current.ClassName, $d.Current.Name) }
+        }
+        Write-Host "--- hijos de la ventana principal ---"
+        foreach ($d in $ventana.FindAll('Children', [System.Windows.Automation.Condition]::TrueCondition)) {
+            Write-Host ("   {0} | {1} | {2}" -f $d.Current.ControlType.ProgrammaticName, $d.Current.ClassName, $d.Current.Name)
+        }
+        throw "No salio el mensaje esperado ($captura)"
+    }
     Esperar 500
     Capturar $dlg $captura
     $todo = $dlg.FindAll('Descendants', [System.Windows.Automation.Condition]::TrueCondition)
