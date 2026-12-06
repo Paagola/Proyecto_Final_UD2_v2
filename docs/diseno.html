@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Diseño del proyecto final UD2</title>
+<style>
+@page { size: A4 landscape; margin: 10mm; }
+body { font-family: "Segoe UI", Helvetica, Arial, sans-serif; color:#222; margin:0; }
+.pag { page-break-after: always; }
+.pag:last-child { page-break-after: auto; }
+h1 { font-size: 18px; margin: 0 0 2px; }
+.sub { font-size: 12px; color:#555; margin-bottom: 6px; }
+img.wf { width: 100%; max-height: 165mm; object-fit: contain; }
+img.er { width: 46%; display:block; margin: 0 auto 6px; }
+table { border-collapse: collapse; font-size: 12px; margin: 4px 0 10px; width: 100%; }
+th, td { border: 1px solid #777; padding: 3px 8px; text-align: left; }
+th { background: #ddd; }
+.dos { display:flex; gap: 16px; }
+.dos > div { flex:1; }
+h2 { font-size: 14px; margin: 6px 0 2px; }
+</style></head><body>
+<div class="pag">
+  <h1>Diseño del proyecto final UD2: Mi Catálogo de Series</h1>
+  <div class="sub">Víctor Pagola del Pino · Desarrollo de Interfaces, 2º DAM · 1. Wireframe de la ventana</div>
+  <img class="wf" src="wireframe.png">
+</div>
+<div class="pag">
+  <h1>Diseño de la base de datos (relación 1:N)</h1>
+  <div class="sub">Víctor Pagola del Pino · Desarrollo de Interfaces, 2º DAM · 2. Tablas y campos</div>
+  <img class="er" src="modelo_er.png">
+  <div class="dos">
+    <div>
+      <h2>Tabla PLATAFORMAS (principal)</h2>
+      <table><tr><th>Campo</th><th>Tipo</th><th>Clave / restricción</th></tr>
+      <tr><td>Id</td><td>INTEGER</td><td>PK, AUTOINCREMENT</td></tr>
+      <tr><td>Nombre</td><td>TEXT</td><td>NOT NULL</td></tr></table>
+    </div>
+    <div>
+      <h2>Tabla SERIES (secundaria)</h2>
+      <table><tr><th>Campo</th><th>Tipo</th><th>Clave / restricción</th></tr>
+      <tr><td>Id</td><td>INTEGER</td><td>PK, AUTOINCREMENT</td></tr>
+      <tr><td>Nombre</td><td>TEXT</td><td>NOT NULL</td></tr>
+      <tr><td>PlataformaId</td><td>INTEGER</td><td>FK → Plataformas.Id (campo de relación)</td></tr>
+      <tr><td>Anio</td><td>INTEGER</td><td></td></tr>
+      <tr><td>Temporadas</td><td>INTEGER</td><td></td></tr>
+      <tr><td>Nota</td><td>REAL</td><td>de 0 a 10</td></tr>
+      <tr><td>Estado</td><td>TEXT</td><td>Pendiente / Viendo / Vista</td></tr>
+      <tr><td>Sinopsis</td><td>TEXT</td><td></td></tr></table>
+    </div>
+  </div>
+  <div class="sub">Relación 1:N: una plataforma tiene muchas series y cada serie pertenece a una sola plataforma (PlataformaId).</div>
+</div>
+</body></html>

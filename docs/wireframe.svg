@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1045" viewBox="0 0 1280 1045" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<rect x="0" y="0" width="1280" height="1045" rx="0" fill="#fafafa" stroke="none" stroke-width="1.5"/>
+<text x="640" y="34" font-size="22" fill="#222" text-anchor="middle" font-weight="bold">Wireframe: Mi Catálogo de Series (ventana principal)</text>
+<rect x="10" y="50" width="1260" height="740" rx="8" fill="#fff" stroke="#444" stroke-width="2.5"/>
+<rect x="10" y="50" width="1260" height="34" rx="8" fill="#d9d9d9" stroke="#444" stroke-width="2.5"/>
+<text x="30" y="73" font-size="14" fill="#222" text-anchor="start" font-weight="bold">Mi Catálogo de Series</text>
+<text x="1215" y="73" font-size="14" fill="#222" text-anchor="start">&#8211;   &#9633;   &#10005;</text>
+<rect x="25" y="94" width="1230" height="44" rx="6" fill="#2C3E50" stroke="#2C3E50" stroke-width="1.5"/>
+<text x="45" y="123" font-size="19" fill="#fff" text-anchor="start" font-weight="bold">&#9654;  Mi Catálogo de Series</text>
+<rect x="25" y="150" width="290" height="625" rx="4" fill="#fff" stroke="#444" stroke-width="1.5"/>
+<text x="40" y="178" font-size="17" fill="#222" text-anchor="start" font-weight="bold">Plataformas</text>
+<text x="40" y="197" font-size="11" fill="#777" text-anchor="start" font-style="italic">(tabla principal)</text>
+<rect x="40" y="205" width="260" height="30" rx="4" fill="#fff" stroke="#444" stroke-width="1.5"/>
+<text x="48" y="225.0" font-size="13" fill="#888" text-anchor="start" font-style="italic">&#128269;  Buscar plataforma...</text>
+<rect x="40" y="245" width="260" height="330" rx="4" fill="#fff" stroke="#444" stroke-width="1.5"/>
+<text x="52" y="270" font-size="14" fill="#222" text-anchor="start">Disney+</text>
+<text x="52" y="306" font-size="14" fill="#222" text-anchor="start">HBO Max</text>
+<rect x="41" y="319" width="258" height="34" rx="2" fill="#d6d6d6" stroke="none" stroke-width="1.5"/>
+<text x="52" y="342" font-size="14" fill="#222" text-anchor="start" font-weight="bold">Netflix</text>
+<text x="52" y="378" font-size="14" fill="#222" text-anchor="start">Prime Video</text>
+<rect x="40" y="590" width="260" height="30" rx="4" fill="#fff" stroke="#444" stroke-width="1.5"/>
+<text x="48" y="610.0" font-size="13" fill="#888" text-anchor="start" font-style="italic">Nombre de la plataforma</text>
+<rect x="40" y="630" width="80" height="32" rx="5" fill="#e6e6e6" stroke="#444" stroke-width="1.8"/>
+<text x="80.0" y="651.0" font-size="14" fill="#222" text-anchor="middle" font-weight="bold">+ Añadir</text>
+<rect x="130" y="630" width="80" height="32" rx="5" fill="#e6e6e6" stroke="#444" stroke-width="1.8"/>
+<text x="170.0" y="651.0" font-size="14" fill="#222" text-anchor="middle" font-weight="bold">Editar</text>
+<rect x="220" y="630" width="80" height="32" rx="5" fill="#f3d4d0" stroke="#444" stroke-width="1.8"/>
+<text x="260.0" y="651.0" font-size="14" fill="#222" text-anchor="middle" font-weight="bold">Borrar</text>
+<rect x="40" y="675" width="260" height="34" rx="5" fill="#e6e6e6" stroke="#444" stroke-width="1.8"/>
+<text x="170.0" y="697.0" font-size="14" fill="#222" text-anchor="middle" font-weight="bold">Ver todas las series</text>
+<text x="40" y="740" font-size="11" fill="#777" text-anchor="start" font-style="italic">Al elegir una plataforma, la lista de la</text>
+<text x="40" y="755" font-size="11" fill="#777" text-anchor="start" font-style="italic">derecha se filtra con sus series.</text>
+<rect x="330" y="150" width="520" height="625" rx="4" fill="#fff" stroke="#444" stroke-width="1.5"/>
+<text x="345" y="178" font-size="17" fill="#222" text-anchor="start" font-weight="bold">Series de Netflix</text>
+<text x="345" y="197" font-size="11" fill="#777" text-anchor="start" font-style="italic">(tabla secundaria, depende de la plataforma elegida)</text>
+<rect x="345" y="205" width="215" height="30" rx="4" fill="#fff" stroke="#444" stroke-width="1.5"/>
+<text x="353" y="225.0" font-size="13" fill="#888" text-anchor="start" font-style="italic">&#128269;  Buscar por nombre...</text>
+<rect x="570" y="205" width="135" height="30" rx="4" fill="#fff" stroke="#444" stroke-width="1.5"/>
+<text x="578" y="225.0" font-size="13" fill="#555" text-anchor="start">Estado: Todos</text>
+<text x="687" y="225.0" font-size="13" fill="#222" text-anchor="start">&#9662;</text>
+<rect x="722" y="211" width="16" height="16" rx="2" fill="#fff" stroke="#444" stroke-width="1.5"/>
+<text x="746" y="224" font-size="13" fill="#222" text-anchor="start">Nota &#8805; 8</text>
+<rect x="345" y="245" width="490" height="440" rx="4" fill="#fff" stroke="#444" stroke-width="1.5"/>
+<rect x="346" y="246" width="488" height="60" rx="2" fill="#d6d6d6" stroke="none" stroke-width="1.5"/>
+<circle cx="372" cy="276" r="12" fill="none" stroke="#444" stroke-width="1.5"/>
+<text x="396" y="271" font-size="15" fill="#222" text-anchor="start" font-weight="bold">Dark</text>
+<text x="396" y="291" font-size="12" fill="#666" text-anchor="start">2017 | 3 temp. | Nota 9.0</text>
+<text x="820" y="271" font-size="13" fill="#222" text-anchor="end" font-weight="bold">Vista</text>
+<text x="820" y="291" font-size="12" fill="#666" text-anchor="end">Netflix</text>
+<circle cx="372" cy="338" r="12" fill="none" stroke="#444" stroke-width="1.5"/>
+<text x="396" y="333" font-size="15" fill="#222" text-anchor="start" font-weight="bold">Stranger Things</text>
+<text x="396" y="353" font-size="12" fill="#666" text-anchor="start">2016 | 5 temp. | Nota 8.7</text>
+<text x="820" y="333" font-size="13" fill="#222" text-anchor="end" font-weight="bold">Vista</text>
+<text x="820" y="353" font-size="12" fill="#666" text-anchor="end">Netflix</text>
+<line x1="346" y1="370" x2="834" y2="370" stroke="#ddd" stroke-width="1.5"/>
+<text x="345" y="708" font-size="12" fill="#666" text-anchor="start">2 serie(s)</text>
+<rect x="865" y="150" width="390" height="625" rx="4" fill="#f0f0f0" stroke="#444" stroke-width="1.5"/>
+<text x="880" y="178" font-size="17" fill="#222" text-anchor="start" font-weight="bold">&#9998;  Editar / añadir serie</text>
+<text x="880" y="205" font-size="13" fill="#222" text-anchor="start">Nombre *</text>
+<rect x="880" y="212" width="360" height="30" rx="4" fill="#fff" stroke="#444" stroke-width="1.5"/>
+<text x="888" y="232.0" font-size="13" fill="#888" text-anchor="start" font-style="italic">Título de la serie</text>
+<text x="880" y="265" font-size="13" fill="#222" text-anchor="start">Plataforma *</text>
+<rect x="880" y="272" width="360" height="30" rx="4" fill="#fff" stroke="#444" stroke-width="1.5"/>
+<text x="888" y="292.0" font-size="13" fill="#555" text-anchor="start">Netflix</text>
+<text x="1222" y="292.0" font-size="13" fill="#222" text-anchor="start">&#9662;</text>
+<text x="880" y="325" font-size="13" fill="#222" text-anchor="start">Año</text>
+<rect x="880" y="332" width="110" height="30" rx="4" fill="#fff" stroke="#444" stroke-width="1.5"/>
+<text x="888" y="352.0" font-size="13" fill="#888" text-anchor="start" font-style="italic">2017</text>
+<text x="1005" y="325" font-size="13" fill="#222" text-anchor="start">Temporadas</text>
+<rect x="1005" y="332" width="110" height="30" rx="4" fill="#fff" stroke="#444" stroke-width="1.5"/>
+<text x="1013" y="352.0" font-size="13" fill="#888" text-anchor="start" font-style="italic">3</text>
+<text x="1130" y="325" font-size="13" fill="#222" text-anchor="start">Nota (0-10)</text>
+<rect x="1130" y="332" width="110" height="30" rx="4" fill="#fff" stroke="#444" stroke-width="1.5"/>
+<text x="1138" y="352.0" font-size="13" fill="#888" text-anchor="start" font-style="italic">9.0</text>
+<text x="880" y="392" font-size="13" fill="#222" text-anchor="start">Estado</text>
+<circle cx="892" cy="415" r="8" fill="#fff" stroke="#444" stroke-width="1.5"/>
+<text x="906" y="420" font-size="13" fill="#222" text-anchor="start">Pendiente</text>
+<circle cx="1010" cy="415" r="8" fill="#fff" stroke="#444" stroke-width="1.5"/>
+<text x="1024" y="420" font-size="13" fill="#222" text-anchor="start">Viendo</text>
+<circle cx="1110" cy="415" r="8" fill="#fff" stroke="#444" stroke-width="1.5"/>
+<circle cx="1110" cy="415" r="4.5" fill="#444"/>
+<text x="1124" y="420" font-size="13" fill="#222" text-anchor="start">Vista</text>
+<text x="880" y="455" font-size="13" fill="#222" text-anchor="start">Sinopsis</text>
+<rect x="880" y="462" width="360" height="100" rx="4" fill="#fff" stroke="#444" stroke-width="1.5"/>
+<text x="890" y="482" font-size="12" fill="#888" text-anchor="start" font-style="italic">Viajes en el tiempo y secretos familiares...</text>
+<rect x="880" y="590" width="110" height="38" rx="5" fill="#e6e6e6" stroke="#444" stroke-width="1.8"/>
+<text x="935.0" y="614.0" font-size="14" fill="#222" text-anchor="middle" font-weight="bold">Limpiar</text>
+<rect x="1000" y="590" width="110" height="38" rx="5" fill="#cfe6cf" stroke="#444" stroke-width="1.8"/>
+<text x="1055.0" y="614.0" font-size="14" fill="#222" text-anchor="middle" font-weight="bold">Guardar</text>
+<rect x="1120" y="590" width="120" height="38" rx="5" fill="#f3d4d0" stroke="#444" stroke-width="1.8"/>
+<text x="1180.0" y="614.0" font-size="14" fill="#222" text-anchor="middle" font-weight="bold">Eliminar</text>
+<text x="880" y="660" font-size="11" fill="#777" text-anchor="start" font-style="italic">Limpiar: vacía el formulario para añadir una serie nueva.</text>
+<text x="880" y="676" font-size="11" fill="#777" text-anchor="start" font-style="italic">Guardar: añade (formulario nuevo) o actualiza (serie elegida).</text>
+<text x="880" y="692" font-size="11" fill="#777" text-anchor="start" font-style="italic">Eliminar: pide confirmación antes de borrar.</text>
+<text x="30" y="830" font-size="17" fill="#222" text-anchor="start" font-weight="bold">Mensaje de confirmación al eliminar</text>
+<rect x="30" y="845" width="430" height="150" rx="6" fill="#fff" stroke="#444" stroke-width="2"/>
+<rect x="30" y="845" width="430" height="30" rx="6" fill="#d9d9d9" stroke="#444" stroke-width="2"/>
+<text x="45" y="866" font-size="13" fill="#222" text-anchor="start" font-weight="bold">Eliminar</text>
+<text x="440" y="866" font-size="13" fill="#222" text-anchor="end">&#10005;</text>
+<circle cx="70" cy="918" r="18" fill="#fff" stroke="#444" stroke-width="2"/>
+<text x="70" y="925" font-size="20" fill="#222" text-anchor="middle" font-weight="bold">?</text>
+<text x="105" y="915" font-size="15" fill="#222" text-anchor="start">¿Borrar la serie &quot;Dark&quot;?</text>
+<text x="105" y="937" font-size="12" fill="#666" text-anchor="start">Esta acción no se puede deshacer.</text>
+<rect x="250" y="955" width="90" height="30" rx="5" fill="#e6e6e6" stroke="#444" stroke-width="1.8"/>
+<text x="295.0" y="975.0" font-size="14" fill="#222" text-anchor="middle" font-weight="bold">Sí</text>
+<rect x="355" y="955" width="90" height="30" rx="5" fill="#e6e6e6" stroke="#444" stroke-width="1.8"/>
+<text x="400.0" y="975.0" font-size="14" fill="#222" text-anchor="middle" font-weight="bold">No</text>
+<text x="480" y="860" font-size="17" fill="#222" text-anchor="start" font-weight="bold">Elementos del enunciado</text>
+<text x="480" y="888" font-size="14" fill="#222" text-anchor="start">&#10003; Dos listados (plataformas y series), cada uno con su filtro.</text>
+<text x="480" y="912" font-size="14" fill="#222" text-anchor="start">&#10003; Formulario con TextBox, ComboBox, RadioButton (estado) y texto largo.</text>
+<text x="480" y="936" font-size="14" fill="#222" text-anchor="start">&#10003; CheckBox en el filtro de series (solo nota 8 o más).</text>
+<text x="480" y="960" font-size="14" fill="#222" text-anchor="start">&#10003; Eliminación con mensaje de confirmación (Sí / No).</text>
+<text x="480" y="984" font-size="14" fill="#222" text-anchor="start">&#10003; Botones Guardar y Limpiar en el formulario.</text>
+<text x="480" y="1008" font-size="14" fill="#222" text-anchor="start">&#10003; Relación 1:N: una plataforma tiene muchas series.</text>
+</svg>

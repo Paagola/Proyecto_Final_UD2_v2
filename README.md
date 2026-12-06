@@ -30,6 +30,11 @@ Catálogo de series y de las plataformas donde se ven (Netflix, HBO Max, Disney+
 
 Una plataforma tiene muchas series; cada serie pertenece a una sola plataforma. Las tablas se crean desde C# con `CREATE TABLE IF NOT EXISTS` y la base de datos se rellena con datos de ejemplo si está vacía. El archivo `series.db` se incluye en el proyecto.
 
+## Diseño previo
+
+- Wireframe de la ventana: [docs/wireframe.png](docs/wireframe.png)
+- Documento con wireframe y diseño de tablas: [docs/diseno_proyecto.pdf](docs/diseno_proyecto.pdf)
+
 ## Modelo entidad-relación
 
 ![Modelo entidad-relación](docs/modelo_er.png)
