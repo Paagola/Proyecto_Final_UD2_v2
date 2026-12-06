@@ -14,6 +14,7 @@ using System.Runtime.InteropServices;
 public class Win32 {
     [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr h, out RECT r);
     [DllImport("user32.dll")] public static extern bool PrintWindow(IntPtr h, IntPtr hdc, uint flags);
+    [DllImport("user32.dll")] public static extern bool PostMessage(IntPtr h, uint msg, IntPtr w, IntPtr l);
     [StructLayout(LayoutKind.Sequential)] public struct RECT { public int L, T, R, B; }
 }
 "@
@@ -95,16 +96,16 @@ function Dialogo($ventana, [string]$captura, [string[]]$botones) {
     }
     Esperar 500
     Capturar $dlg $captura
-    $todo = $dlg.FindAll('Descendants', [System.Windows.Automation.Condition]::TrueCondition)
-    $botonesDlg = @()
-    foreach ($x in $todo) {
-        Write-Host ("   {0} | {1} | {2}" -f $x.Current.ControlType.ProgrammaticName, $x.Current.ClassName, $x.Current.Name)
-        if ($x.Current.ControlType -eq [System.Windows.Automation.ControlType]::Button) { $botonesDlg += $x }
+    # los botones del MessageBox son botones nativos (clase Button), se pulsan con BM_CLICK
+    $cb = New-Object System.Windows.Automation.PropertyCondition($AE::ClassNameProperty, "Button")
+    foreach ($b in $dlg.FindAll('Descendants', $cb)) {
+        if ($botones -contains $b.Current.Name) {
+            [Win32]::PostMessage([IntPtr]$b.Current.NativeWindowHandle, 0x00F5, [IntPtr]::Zero, [IntPtr]::Zero) | Out-Null
+            Esperar
+            return
+        }
     }
-    foreach ($b in $botonesDlg) {
-        if ($botones -contains $b.Current.Name) { Clic $b; return }
-    }
-    throw "No encuentro el boton en el mensaje"
+    throw "No encuentro el boton en el mensaje $captura"
 }
 
 function ConsultaDb([string]$sql) {
