@@ -1,5 +1,8 @@
 # Mi Catálogo de Series (Proyecto Final UD2)
 
+**Autor:** Víctor Pagola del Pino  
+**Módulo:** Desarrollo de Interfaces, 2º DAM
+
 Aplicación de escritorio **WPF (.NET 8) + SQLite** para gestionar un catálogo personal de series organizadas por plataforma.
 
 ## Tema elegido
@@ -28,6 +31,10 @@ Catálogo de series y de las plataformas donde se ven (Netflix, HBO Max, Disney+
 Una plataforma tiene muchas series; cada serie pertenece a una sola plataforma. Las tablas se crean desde C# con `CREATE TABLE IF NOT EXISTS` y la base de datos se rellena con datos de ejemplo si está vacía. El archivo `series.db` se incluye en el proyecto.
 
 ## Modelo entidad-relación
+
+![Modelo entidad-relación](docs/modelo_er.png)
+
+El mismo diagrama en Mermaid (GitHub lo dibuja solo). También está en [docs/modelo_er.svg](docs/modelo_er.svg).
 
 ```mermaid
 erDiagram
