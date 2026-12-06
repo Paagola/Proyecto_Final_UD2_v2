@@ -66,12 +66,38 @@ Cardinalidad 1:N. Una plataforma puede tener varias series (0 o más) y cada ser
 - **Usabilidad**: tooltips en los controles principales, contador de resultados y título dinámico del listado.
 
 ## Capturas
-> Añadir aquí las capturas (carpeta `capturas/`):
-> 1. Listado principal (plataformas)
-> 2. Listado secundario (series de una plataforma)
-> 3. Panel de edición
-> 4. Filtrado o búsqueda
-> 5. CRUD en funcionamiento (mensajes al añadir, actualizar y eliminar)
+
+Capturas de la aplicación en ejecución (carpeta `capturas/`).
+
+**Listado principal (plataformas y todas las series)**
+
+![Listado principal](capturas/01_listado_principal.png)
+
+**Listado secundario: series de la plataforma seleccionada**
+
+![Listado secundario](capturas/02_listado_secundario.png)
+
+**Panel de edición**
+
+![Panel de edición](capturas/03_panel_edicion.png)
+
+**Filtro por texto**
+
+![Filtro](capturas/04_filtro.png)
+
+**CRUD en funcionamiento**
+
+| Añadir | Actualizar (confirmación) | Actualizar |
+|---|---|---|
+| ![Añadir](capturas/05_crud_anadir.png) | ![Confirmar](capturas/06_crud_actualizar_confirmar.png) | ![Actualizado](capturas/07_crud_actualizar.png) |
+
+| Eliminar (confirmación) | Eliminar | Validación: nombre vacío |
+|---|---|---|
+| ![Confirmar](capturas/09_crud_eliminar_confirmar.png) | ![Eliminada](capturas/10_crud_eliminar.png) | ![Validación](capturas/08_validacion_nombre_vacio.png) |
+
+**Plataforma con series: no se deja borrar**
+
+![Plataforma con series](capturas/11_plataforma_con_series.png)
 
 ## Cómo ejecutarlo
 1. Abrir `SeriesApp.csproj` en Visual Studio 2022 (Windows) con la carga de trabajo «Desarrollo de escritorio con .NET».
