@@ -1,0 +1,184 @@
+<Window x:Class="SeriesApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Mi Catálogo de Series" Height="680" Width="1150" MinHeight="560" MinWidth="980"
+        Background="#F4F6F9" WindowStartupLocation="CenterScreen"
+        Loaded="Window_Loaded">
+    <Grid Margin="5">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="260"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="340"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- cabecera -->
+        <Border Grid.Row="0" Grid.ColumnSpan="3" Background="#2C3E50" CornerRadius="6" Margin="5" Padding="10">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="&#xE714;" Style="{StaticResource Icono}" FontSize="26" Foreground="White" Margin="0,0,12,0"/>
+                <TextBlock Text="Mi Catálogo de Series" FontSize="22" FontWeight="Bold" Foreground="White" VerticalAlignment="Center"/>
+            </StackPanel>
+        </Border>
+
+        <!-- plataformas (lista principal) -->
+        <Border Grid.Row="1" Grid.Column="0" Background="White" CornerRadius="6" Margin="5" Padding="5">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="&#xE7F4;" Style="{StaticResource Icono}" Foreground="#2980B9" Margin="5,0,0,0"/>
+                    <TextBlock Text="Plataformas" Style="{StaticResource Titulo}"/>
+                </StackPanel>
+                <ListBox x:Name="lstPlataformas" Grid.Row="1"
+                         DisplayMemberPath="Nombre" SelectedValuePath="Id"
+                         SelectionChanged="lstPlataformas_SelectionChanged"
+                         ToolTip="Selecciona una plataforma para ver sus series"/>
+                <StackPanel Grid.Row="2">
+                    <TextBox x:Name="txtPlataforma" ToolTip="Nombre de la plataforma"/>
+                    <UniformGrid Rows="1">
+                        <Button Style="{StaticResource Boton}" Background="#27AE60" Click="btnAddPlataforma_Click" ToolTip="Añadir plataforma">
+                            <TextBlock Text="&#xE710;" Style="{StaticResource Icono}" Foreground="White"/>
+                        </Button>
+                        <Button Style="{StaticResource Boton}" Background="#2980B9" Click="btnUpdPlataforma_Click" ToolTip="Actualizar nombre">
+                            <TextBlock Text="&#xE70F;" Style="{StaticResource Icono}" Foreground="White"/>
+                        </Button>
+                        <Button x:Name="btnDelPlataforma" Style="{StaticResource Boton}" Background="#C0392B" Click="btnDelPlataforma_Click" ToolTip="Eliminar plataforma">
+                            <TextBlock Text="&#xE74D;" Style="{StaticResource Icono}" Foreground="White"/>
+                        </Button>
+                    </UniformGrid>
+                    <Button Style="{StaticResource Boton}" Background="#7F8C8D" Content="Ver todas las series" Click="btnVerTodas_Click"
+                            ToolTip="Quita la selección de plataforma y muestra todas las series"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- series (depende de la plataforma) y filtros -->
+        <Border Grid.Row="1" Grid.Column="1" Background="White" CornerRadius="6" Margin="5" Padding="5">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="&#xE8B2;" Style="{StaticResource Icono}" Foreground="#2980B9" Margin="5,0,0,0"/>
+                    <TextBlock x:Name="lblTituloSeries" Text="Series" Style="{StaticResource Titulo}"/>
+                </StackPanel>
+
+                <Grid Grid.Row="1">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="160"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBox x:Name="txtBuscar" TextChanged="Filtro_Changed"
+                             ToolTip="Escribe parte del nombre de una serie para filtrar"/>
+                    <ComboBox x:Name="cmbFiltroEstado" Grid.Column="1" SelectionChanged="Filtro_Changed"
+                              ToolTip="Filtrar por estado"/>
+                </Grid>
+
+                <ListBox x:Name="lstSeries" Grid.Row="2" SelectedValuePath="Id"
+                         SelectionChanged="lstSeries_SelectionChanged"
+                         HorizontalContentAlignment="Stretch">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Grid Margin="2,4">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="32"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="{Binding EstadoIcono}" Style="{StaticResource Icono}"
+                                           Foreground="{Binding EstadoColor}" FontSize="18"/>
+                                <StackPanel Grid.Column="1">
+                                    <TextBlock Text="{Binding Nombre}" FontWeight="Bold" FontSize="14"/>
+                                    <TextBlock Text="{Binding Resumen}" Foreground="#7F8C8D" FontSize="13"/>
+                                </StackPanel>
+                                <StackPanel Grid.Column="2" HorizontalAlignment="Right">
+                                    <TextBlock Text="{Binding Estado}" Foreground="{Binding EstadoColor}"
+                                               FontWeight="Bold" FontSize="13" HorizontalAlignment="Right"/>
+                                    <TextBlock Text="{Binding PlataformaNombre}" Foreground="#7F8C8D" FontSize="13" HorizontalAlignment="Right"/>
+                                </StackPanel>
+                            </Grid>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+
+                <TextBlock x:Name="lblContador" Grid.Row="3" Margin="8,2" FontSize="13" Foreground="#7F8C8D"/>
+            </Grid>
+        </Border>
+
+        <!-- panel de edicion -->
+        <Border Grid.Row="1" Grid.Column="2" Background="#FFF8E7" CornerRadius="6" Margin="5" Padding="5">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="&#xE70F;" Style="{StaticResource Icono}" Foreground="#E67E22" Margin="5,0,0,0"/>
+                        <TextBlock x:Name="lblTituloEdicion" Text="Nueva serie" Style="{StaticResource Titulo}"/>
+                    </StackPanel>
+
+                    <TextBlock Text="Nombre *" Style="{StaticResource Etiqueta}"/>
+                    <TextBox x:Name="txtNombre" ToolTip="Título de la serie (obligatorio)"/>
+
+                    <TextBlock Text="Plataforma *" Style="{StaticResource Etiqueta}"/>
+                    <ComboBox x:Name="cmbPlataforma" DisplayMemberPath="Nombre" SelectedValuePath="Id"
+                              ToolTip="Plataforma donde se emite (obligatorio)"/>
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <TextBlock Text="Año" Style="{StaticResource Etiqueta}"/>
+                            <TextBox x:Name="txtAnio" ToolTip="Año de estreno (1900-2100)"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1">
+                            <TextBlock Text="Temporadas" Style="{StaticResource Etiqueta}"/>
+                            <TextBox x:Name="txtTemporadas" ToolTip="Número de temporadas (mínimo 1)"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="Nota (0-10)" Style="{StaticResource Etiqueta}"/>
+                            <TextBox x:Name="txtNota" ToolTip="Tu puntuación de 0 a 10"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <TextBlock Text="Estado" Style="{StaticResource Etiqueta}"/>
+                    <ComboBox x:Name="cmbEstado" ToolTip="Viendo, Vista o Pendiente"/>
+
+                    <TextBlock Text="Sinopsis" Style="{StaticResource Etiqueta}"/>
+                    <TextBox x:Name="txtSinopsis" Height="90" TextWrapping="Wrap" AcceptsReturn="True"
+                             VerticalScrollBarVisibility="Auto" ToolTip="Resumen de la serie (opcional)"/>
+
+                    <UniformGrid Rows="1" Margin="0,8,0,0">
+                        <Button x:Name="btnNueva" Style="{StaticResource Boton}" Background="#27AE60" Click="btnNueva_Click" ToolTip="Preparar el formulario para una serie nueva">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE710;" Style="{StaticResource Icono}" Foreground="White" Margin="0,0,5,0"/>
+                                <TextBlock Text="Nueva" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                        <Button x:Name="btnGuardar" Style="{StaticResource Boton}" Background="#2980B9" Click="btnGuardar_Click" ToolTip="Guardar (inserta o actualiza según corresponda)">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE74E;" Style="{StaticResource Icono}" Foreground="White" Margin="0,0,5,0"/>
+                                <TextBlock Text="Guardar" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                    </UniformGrid>
+                    <Button x:Name="btnEliminar" Style="{StaticResource Boton}" Background="#C0392B" Click="btnEliminar_Click" ToolTip="Eliminar la serie seleccionada">
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                            <TextBlock Text="&#xE74D;" Style="{StaticResource Icono}" Foreground="White" Margin="0,0,5,0"/>
+                            <TextBlock Text="Eliminar" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+    </Grid>
+</Window>
