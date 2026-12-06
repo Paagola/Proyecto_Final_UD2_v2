@@ -1,0 +1,31 @@
+name: Compilar y probar
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Compilar
+        run: dotnet build SeriesApp.csproj -c Release
+
+      - name: Probar la aplicacion y sacar capturas
+        shell: powershell
+        run: ./tests/probar-app.ps1 -Exe "bin\Release\net8.0-windows\SeriesApp.exe" -Salida capturas
+
+      - name: Subir capturas
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: capturas
+          path: capturas
