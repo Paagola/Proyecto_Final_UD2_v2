@@ -74,15 +74,12 @@ function Elegir($lista, [int]$indice) {
 }
 
 # Espera a que salga un MessageBox, lo captura y pulsa el boton indicado.
-# Los MessageBox son ventanas de clase #32770 que cuelgan del escritorio.
+# Los MessageBox son ventanas de clase #32770 que cuelgan de la ventana principal.
 function Dialogo($ventana, [string]$captura, [string[]]$botones) {
     $cond = New-Object System.Windows.Automation.PropertyCondition($AE::ClassNameProperty, "#32770")
     $dlg = $null
     for ($i = 0; $i -lt 20 -and -not $dlg; $i++) {
-        $todos = $AE::RootElement.FindAll('Children', $cond)
-        foreach ($d in $todos) {
-            if ($d.Current.ProcessId -eq $proc.Id) { $dlg = $d }
-        }
+        $dlg = $ventana.FindFirst('Children', $cond)
         if (-not $dlg) { Start-Sleep -Milliseconds 300 }
     }
     if (-not $dlg) {
