@@ -1,7 +1,7 @@
 <Application x:Class="SeriesApp.App"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             StartupUri="MainWindow.xaml">
+             StartupUri="Views/MainWindow.xaml">
     <Application.Resources>
         <Style x:Key="Titulo" TargetType="TextBlock">
             <Setter Property="FontSize" Value="16"/>
