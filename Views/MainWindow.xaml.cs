@@ -4,7 +4,7 @@ using System.Windows.Controls;
 using SeriesApp.Data;
 using SeriesApp.Models;
 
-namespace SeriesApp
+namespace SeriesApp.Views
 {
     public partial class MainWindow : Window
     {

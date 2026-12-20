@@ -111,6 +111,21 @@ Capturas de la aplicación en ejecución (carpeta `capturas/`).
 
 ![Plataforma con series](capturas/11_plataforma_con_series.png)
 
+## Estructura del proyecto
+
+```
+SeriesApp.sln            solución de Visual Studio
+SeriesApp.csproj
+series.db                base de datos SQLite (Copy to Output Directory = Copy if newer)
+App.xaml / App.xaml.cs   arranque y estilos comunes (títulos, botones, iconos)
+Models/                  clases Plataforma y Serie
+Data/Database.cs         clase Database: crea las tablas y hace todas las consultas SQL
+Views/MainWindow.xaml    ventana principal (listados, filtros y panel de edición)
+capturas/                capturas de la aplicación usadas en este README
+docs/                    wireframe, diagrama entidad-relación y documento de diseño
+```
+
 ## Cómo ejecutarlo
-1. Abrir `SeriesApp.csproj` en Visual Studio 2022 (Windows) con la carga de trabajo «Desarrollo de escritorio con .NET».
-2. Restaurar paquetes NuGet (`Microsoft.Data.Sqlite`) y pulsar F5.
+1. Abrir `SeriesApp.sln` en Visual Studio 2022 (Windows) con la carga de trabajo «Desarrollo de escritorio con .NET».
+2. Pulsar F5. El paquete NuGet `Microsoft.Data.Sqlite` se restaura solo al compilar; no hace falta instalar nada a mano.
+3. La aplicación abre `series.db` desde la carpeta de salida (`bin/...`). Si el archivo no existe, crea las tablas y mete datos de ejemplo.
